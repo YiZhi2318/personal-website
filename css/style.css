@@ -462,6 +462,13 @@ img { max-width: 100%; display: block; }
     margin: 4px 0 12px;
 }
 
+.timeline-date {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-weight: 400;
+    margin-left: 8px;
+}
+
 .timeline-content li {
     font-size: 0.93rem;
     color: var(--text);
