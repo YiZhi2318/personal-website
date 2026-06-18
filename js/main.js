@@ -1,7 +1,7 @@
 /* ===== Navbar Scroll Effect ===== */
 const navbar = document.getElementById('navbar');
 const navLinks = document.querySelectorAll('.nav-links a');
-const sections = document.querySelectorAll('section, header');
+const sections = document.querySelectorAll('section');
 
 // Scroll: navbar background + highlight current section
 window.addEventListener('scroll', () => {
@@ -47,14 +47,92 @@ navLinks.forEach(link => {
     });
 });
 
-/* ===== Hero Parallax ===== */
-window.addEventListener('scroll', () => {
-    const hero = document.getElementById('hero');
-    const scrolled = window.scrollY;
-    if (hero && scrolled < window.innerHeight) {
-        hero.style.backgroundPositionY = scrolled * 0.4 + 'px';
+/* ===== Carousel ===== */
+const track = document.querySelector('.carousel-track');
+const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+const dotsContainer = document.querySelector('.carousel-dots');
+const prevBtn = document.querySelector('.carousel-prev');
+const nextBtn = document.querySelector('.carousel-next');
+
+const totalSlides = slides.length;
+let currentSlide = 0;
+let slideInterval;
+let isTransitioning = false;
+
+// Create dots
+slides.forEach((_, i) => {
+    const dot = document.createElement('span');
+    dot.classList.add('dot');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll('.carousel-dots .dot');
+
+function goToSlide(n) {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    currentSlide = n;
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+    });
+    setTimeout(() => { isTransitioning = false; }, 600);
+}
+
+function nextSlide() {
+    goToSlide((currentSlide + 1) % totalSlides);
+}
+
+function prevSlide() {
+    goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+}
+
+// Auto-play
+function startAutoPlay() {
+    stopAutoPlay();
+    slideInterval = setInterval(nextSlide, 4000);
+}
+
+function stopAutoPlay() {
+    clearInterval(slideInterval);
+}
+
+// Arrow click: stop auto, manual, then resume
+prevBtn.addEventListener('click', () => {
+    stopAutoPlay();
+    prevSlide();
+    startAutoPlay();
+});
+
+nextBtn.addEventListener('click', () => {
+    stopAutoPlay();
+    nextSlide();
+    startAutoPlay();
+});
+
+// Touch/swipe support
+let touchStartX = 0;
+let touchEndX = 0;
+
+track.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+track.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+        stopAutoPlay();
+        if (diff > 0) nextSlide();
+        else prevSlide();
+        startAutoPlay();
     }
 });
+
+// Start auto-play
+startAutoPlay();
 
 /* ===== Lightbox ===== */
 const lightbox = document.getElementById('lightbox');

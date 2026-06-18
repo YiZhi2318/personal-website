@@ -6,13 +6,12 @@
     <title>廖泰扬 - 个人简历 | 自动化/嵌入式开发</title>
     <meta name="description" content="廖泰扬，桂林理工大学自动化专业27届应届毕业生，嵌入式开发方向，南宁求职">
     <link rel="stylesheet" href="css/style.css">
-
 </head>
 <body>
     <!-- 1. 导航栏 -->
     <nav id="navbar">
         <div class="nav-container">
-            <a href="#hero" class="nav-logo">廖泰扬</a>
+            <a href="#hero-carousel" class="nav-logo">廖泰扬</a>
             <div class="nav-links">
                 <a href="#about">关于我</a>
                 <a href="#skills">技能</a>
@@ -26,14 +25,40 @@
         </div>
     </nav>
 
-    <!-- 2. Hero 头部 -->
-    <header id="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <div class="hero-avatar">
-                <img src="images/avatar.jpg" alt="廖泰扬" onerror="this.classList.add('error')">
-                <span class="avatar-fallback">LTY</span>
+    <!-- 2. 轮播头部 -->
+    <section id="hero-carousel">
+        <div class="carousel">
+            <div class="carousel-track">
+                <div class="carousel-slide">
+                    <img src="images/25年电子设计大赛合照.JPG" alt="25年电子设计大赛合照">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/嘉立创参观合照.png" alt="嘉立创参观合照">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/敬老院大合照.JPG" alt="敬老院志愿服务合照">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/校园马拉松合照.jpg" alt="校园马拉松合照">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/桂林电赛合照.jpg" alt="桂林电赛合照">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/电信公司公益下乡活动合照.jpg" alt="电信公司公益下乡活动合照">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/篮球赛合照图.jpg" alt="篮球赛合照">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/蓝桥杯国赛合照.JPG" alt="蓝桥杯国赛合照">
+                </div>
             </div>
+            <div class="carousel-dots"></div>
+            <button class="carousel-arrow carousel-prev">&#10094;</button>
+            <button class="carousel-arrow carousel-next">&#10095;</button>
+        </div>
+        <div class="hero-info">
             <h1>廖泰扬</h1>
             <p class="hero-subtitle">自动化/嵌入式开发 · 南宁</p>
             <div class="hero-tags">
@@ -45,7 +70,7 @@
                 <span>📱 19807808712</span>
             </div>
         </div>
-    </header>
+    </section>
 
     <!-- 3. 关于我 -->
     <section id="about" class="section">
@@ -144,6 +169,9 @@
             <h2 class="section-title">项目经历</h2>
             <div class="projects-grid">
                 <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/电赛小车图.jpg" alt="电赛小车">
+                    </div>
                     <h3>高精度压力采集与云端监测系统</h3>
                     <p class="project-tech">GD32F103 · HX711 · 4G(SIM800L) · MQTT · 微信小程序</p>
                     <ul>
@@ -154,12 +182,36 @@
                     </ul>
                 </div>
                 <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/嵌入式小车.jpg" alt="嵌入式小车">
+                    </div>
+                    <h3>嵌入式智能小车系统</h3>
+                    <p class="project-tech">STM32 · 电机驱动 · 传感器融合 · PID控制</p>
+                    <ul>
+                        <li>设计并搭建嵌入式智能小车硬件平台，集成多路传感器与电机驱动模块</li>
+                        <li>编写底层驱动与PID控制算法，实现小车自主循迹与避障功能</li>
+                    </ul>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/循迹模块自制.jpg" alt="循迹模块">
+                    </div>
+                    <h3>自制循迹传感器模块</h3>
+                    <p class="project-tech">PCB设计 · 光电传感器 · 信号调理</p>
+                    <ul>
+                        <li>独立设计并制作循迹传感器模块，包含光电检测与信号调理电路</li>
+                        <li>完成原理图设计、PCB布局布线、焊接调试全流程</li>
+                    </ul>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="images/嵌入式编写文章.jpg" alt="技术文章">
+                    </div>
                     <h3>英文单词学习显示系统</h3>
                     <p class="project-tech">MCU · LCD显示 · 存储管理</p>
                     <ul>
                         <li>基于嵌入式MCU开发，支持5英寸英文单词显示与学习</li>
                         <li>实现单词库存储、轮播显示、学习进度记录等功能</li>
-                        <li>低功耗设计，支持电池供电长时间运行</li>
                     </ul>
                 </div>
             </div>
@@ -188,33 +240,33 @@
                 </div>
                 <div class="award-card">
                     <img src="images/蓝桥杯国优.jpg" alt="蓝桥杯国优">
-                    <h4>蓝桥杯全国软件和信息技术专业人才大赛</h4>
+                    <h4>蓝桥杯 — 全国优秀奖</h4>
                     <span class="award-level level-national">全国优秀奖</span>
                 </div>
                 <div class="award-card">
                     <img src="images/蓝桥杯省一.jpg" alt="蓝桥杯省一">
-                    <h4>蓝桥杯全国软件和信息技术专业人才大赛</h4>
+                    <h4>蓝桥杯 — 省级一等奖</h4>
                     <span class="award-level level-province">省级一等奖</span>
                 </div>
                 <div class="award-card">
-                    <img src="images/蓝桥杯国赛.JPG" alt="蓝桥杯全国总决赛">
-                    <h4>蓝桥杯全国总决赛</h4>
+                    <img src="images/蓝桥杯国赛个人.JPG" alt="蓝桥杯全国总决赛">
+                    <h4>蓝桥杯 — 全国总决赛</h4>
                     <span class="award-level level-national">国家级</span>
                 </div>
                 <div class="award-card">
-                    <img src="images/嘉立创电赛.jpg" alt="嘉立创电子设计大赛">
-                    <h4>嘉立创电子设计大赛</h4>
-                    <span class="award-level level-national">国家级</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/2025电子设计大赛.JPG" alt="2025电子设计大赛">
-                    <h4>2025电子设计大赛</h4>
-                    <span class="award-level level-national">国家级</span>
+                    <img src="images/2025电子设计大赛个人.JPG" alt="2025电子设计大赛">
+                    <h4>2025 电子设计大赛</h4>
+                    <span class="award-level level-province">省级</span>
                 </div>
                 <div class="award-card">
                     <img src="images/文化创意省三.png" alt="文化创意省三">
                     <h4>文化创意设计大赛</h4>
                     <span class="award-level level-province">省级三等奖</span>
+                </div>
+                <div class="award-card">
+                    <img src="images/电赛省赛.jpg" alt="电赛省赛">
+                    <h4>电子设计竞赛省赛</h4>
+                    <span class="award-level level-province">省级</span>
                 </div>
                 <div class="award-card">
                     <img src="images/微电影优秀奖.jpg" alt="微电影优秀奖">
@@ -225,17 +277,6 @@
                     <img src="images/心理比赛“光影宿舍”优秀奖.jpg" alt="心理比赛优秀奖">
                     <h4>心理比赛"光影宿舍"</h4>
                     <span class="award-level level-excellence">优秀奖</span>
-                </div>
-            </div>
-            <!-- 比赛合照区域 -->
-            <div class="awards-photos">
-                <h3>比赛风采</h3>
-                <div class="photos-grid">
-                    <img src="images/DSC_1882.JPG" alt="比赛合照">
-                    <img src="images/Image_15197212148721.jpg" alt="比赛合照">
-                    <img src="images/mmexport276dea50636ffad4a4193b5cc40d5918_1755852072519.png" alt="比赛合照">
-                    <img src="images/CSDN.jpg" alt="CSDN">
-                    <img src="images/个人抖音号.jpg" alt="个人抖音号">
                 </div>
             </div>
         </div>
@@ -250,7 +291,7 @@
                     <h4>低压高级电工证（三级）</h4>
                     <span>职业技能等级证书</span>
                 </div>
-                <div class="cert-card" data-src="images/英语四级.pdf">
+                <div class="cert-card cert-text-only">
                     <h4>CET-4 大学英语四级</h4>
                     <span>语言能力</span>
                 </div>
@@ -258,7 +299,7 @@
                     <h4>普通话二级乙等</h4>
                     <span>语言能力</span>
                 </div>
-                <div class="cert-card" data-src="images/机动车驾驶证.jpg">
+                <div class="cert-card cert-text-only">
                     <h4>机动车驾驶证</h4>
                     <span>驾驶资质</span>
                 </div>
@@ -281,17 +322,58 @@
                     <p>负责协会对外联络与活动组织</p>
                 </div>
                 <div class="campus-card">
-                    <img src="images/半程马拉松.jpg" alt="半程马拉松">
-                    <h4>半程马拉松完赛</h4>
-                    <p>挑战自我，坚持完赛</p>
+                    <img src="images/工训赛个人.jpg" alt="工训赛">
+                    <h4>工程训练大赛</h4>
+                    <p>参与工程训练综合能力竞赛</p>
                 </div>
                 <div class="campus-card">
-                    <img src="images/2022-2023年二等奖学金.jpg" alt="2022-2023年二等奖学金">
-                    <h4>2022-2023 学年二等奖学金</h4>
+                    <img src="images/桂林电赛个人.jpg" alt="桂林电赛">
+                    <h4>桂林电子设计大赛</h4>
+                    <p>团队参赛完成嵌入式作品</p>
+                </div>
+                <div class="campus-card">
+                    <img src="images/互联网+个人PPT.jpg" alt="互联网+">
+                    <h4>互联网+ 创新创业大赛</h4>
+                    <p>参与项目路演与PPT展示</p>
+                </div>
+                <div class="campus-card">
+                    <img src="images/嘉立创参观个人.jpg" alt="嘉立创参观">
+                    <h4>嘉立创企业参观</h4>
+                    <p>参观PCB/电子制造产线</p>
+                </div>
+                <div class="campus-card">
+                    <img src="images/浙江大学参观个人.jpg" alt="浙江大学参观">
+                    <h4>浙江大学交流参观</h4>
+                    <p>高校实验室参观与学术交流</p>
+                </div>
+                <div class="campus-card">
+                    <img src="images/红色革命馆参观.JPG" alt="红色革命馆参观">
+                    <h4>红色革命纪念馆参观</h4>
+                    <p>爱国主义教育实践活动</p>
+                </div>
+                <div class="campus-card">
+                    <img src="images/医院志愿者个人.jpg" alt="医院志愿者">
+                    <h4>医院志愿服务</h4>
+                    <p>参与医院志愿服务工作</p>
                 </div>
                 <div class="campus-card">
                     <img src="images/2024-2025年三等奖学金.jpg" alt="2024-2025年三等奖学金">
                     <h4>2024-2025 学年三等奖学金</h4>
+                </div>
+                <div class="campus-card">
+                    <img src="images/CSDN个人账号.png" alt="CSDN个人账号">
+                    <h4>CSDN 技术博客</h4>
+                    <p>分享嵌入式开发技术文章</p>
+                </div>
+                <div class="campus-card">
+                    <img src="images/个人抖音号.jpg" alt="个人抖音号">
+                    <h4>个人抖音号</h4>
+                    <p>技术内容创作与分享</p>
+                </div>
+                <div class="campus-card">
+                    <img src="images/实验室自己物品图.jpg" alt="实验室工位">
+                    <h4>实验室工作台</h4>
+                    <p>嵌入式开发调试环境</p>
                 </div>
             </div>
         </div>
