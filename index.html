@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>廖泰扬 - 个人简历 | 自动化/嵌入式开发</title>
+    <meta name="description" content="廖泰扬，桂林理工大学自动化专业27届应届毕业生，嵌入式开发方向，南宁求职">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Avatar fallback: initials circle shown when avatar.jpg is missing */
+        .hero-avatar {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto;
+        }
+        .hero-avatar img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255,255,255,0.6);
+        }
+        .hero-avatar .avatar-fallback {
+            display: none;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a90d9, #357abd);
+            color: #fff;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 140px;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            border: 3px solid rgba(255,255,255,0.6);
+        }
+        .hero-avatar img[src="images/avatar.jpg"]:not([naturalwidth]),
+        .hero-avatar img[src="images/avatar.jpg"][naturalwidth="0"],
+        .hero-avatar img.error ~ .avatar-fallback {
+            display: block;
+        }
+        /* Shown when JS adds .error class on load failure */
+        .hero-avatar img.error {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. 导航栏 -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">廖泰扬</a>
+            <div class="nav-links">
+                <a href="#about">关于我</a>
+                <a href="#skills">技能</a>
+                <a href="#internship">实习</a>
+                <a href="#projects">项目</a>
+                <a href="#awards">获奖</a>
+                <a href="#certificates">证书</a>
+                <a href="#campus">校园</a>
+            </div>
+            <a href="简历.pdf" class="btn-resume" download>📄 简历下载</a>
+        </div>
+    </nav>
+
+    <!-- 2. Hero 头部 -->
+    <header id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-avatar">
+                <img src="images/avatar.jpg" alt="廖泰扬" onerror="this.classList.add('error')">
+                <span class="avatar-fallback">LTY</span>
+            </div>
+            <h1>廖泰扬</h1>
+            <p class="hero-subtitle">自动化/嵌入式开发 · 南宁</p>
+            <div class="hero-tags">
+                <span>27届应届毕业生</span>
+                <span>低压高级电工（三级）</span>
+            </div>
+            <div class="hero-contact">
+                <span>📧 19807808712@163.com</span>
+                <span>📱 19807808712</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. 关于我 -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">关于我</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>基本信息</h3>
+                    <ul>
+                        <li><strong>姓名：</strong>廖泰扬</li>
+                        <li><strong>年龄：</strong>21岁</li>
+                        <li><strong>学校：</strong>桂林理工大学</li>
+                        <li><strong>专业：</strong>自动化</li>
+                        <li><strong>毕业时间：</strong>2027年</li>
+                        <li><strong>求职地点：</strong>南宁</li>
+                        <li><strong>求职方向：</strong>嵌入式软件开发 / 自动化工程师</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>联系方式</h3>
+                    <ul>
+                        <li>📧 19807808712@163.com</li>
+                        <li>📱 19807808712</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>个人链接</h3>
+                    <ul>
+                        <li>🔗 CSDN</li>
+                        <li>🔗 GitHub</li>
+                        <li>🔗 Gitee</li>
+                        <li>🎵 个人抖音号</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 专业技能 -->
+    <section id="skills" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">专业技能</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🔌 嵌入式MCU平台</h3>
+                    <p>STM32（HAL库标准库）、STM8、GD32、AT32、C51、ESP32</p>
+                </div>
+                <div class="skill-card">
+                    <h3>💻 编程语言</h3>
+                    <p>C/C++（主力）、Python，熟悉嵌入式裸机开发与RTOS移植</p>
+                </div>
+                <div class="skill-card">
+                    <h3>📟 PCB设计</h3>
+                    <p>立创EDA、Altium Designer（AD），独立完成DCDC降压电路、0402/BGA芯片布局布线</p>
+                </div>
+                <div class="skill-card">
+                    <h3>⚙️ 实时操作系统</h3>
+                    <p>FreeRTOS：任务调度、队列同步、信号量互斥、消息队列，熟悉嵌入式多任务开发</p>
+                </div>
+                <div class="skill-card">
+                    <h3>🔗 通信协议</h3>
+                    <p>GPIO、USART、I2C、SPI、CAN、Modbus，熟悉常用外设总线与工业通信协议</p>
+                </div>
+                <div class="skill-card">
+                    <h3>🤖 AI辅助开发</h3>
+                    <p>熟练使用 AI 工具（VS Code AI 插件等）辅助嵌入式代码生成、调试与性能优化</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 实习经历 -->
+    <section id="internship" class="section">
+        <div class="container">
+            <h2 class="section-title">实习经历</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>嵌入式软件开发实习生</h3>
+                        <p class="timeline-org">杭州科沃电子有限公司</p>
+                        <ul>
+                            <li>负责十轴电子罗盘（加速度计+陀螺仪+磁力计融合）的底层驱动开发，基于I2C/SPI通信协议完成传感器数据采集与校准</li>
+                            <li>开发上位机数据可视化软件（Python/Qt），实现传感器姿态数据的实时波形显示、3D姿态模拟与数据记录回放</li>
+                            <li>参与传感器融合算法（Mahony/Madgwick AHRS）的调优与测试，提升动态环境下的姿态解算精度</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 项目经历 -->
+    <section id="projects" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">项目经历</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>高精度压力采集与云端监测系统</h3>
+                    <p class="project-tech">GD32F103 · HX711 · 4G(SIM800L) · MQTT · 微信小程序</p>
+                    <ul>
+                        <li>基于GD32F103主控，驱动HX711高精度ADC实现0.1g分辨率压力采集</li>
+                        <li>通过SIM800L 4G模块上传数据至云平台，支持远程实时监测与历史数据查询</li>
+                        <li>开发微信小程序扫码绑定设备，实现移动端数据可视化与超标报警</li>
+                        <li>设计DCDC稳压供电电路，完成原理图设计与PCB布局布线</li>
+                    </ul>
+                </div>
+                <div class="project-card">
+                    <h3>英文单词学习显示系统</h3>
+                    <p class="project-tech">MCU · LCD显示 · 存储管理</p>
+                    <ul>
+                        <li>基于嵌入式MCU开发，支持5英寸英文单词显示与学习</li>
+                        <li>实现单词库存储、轮播显示、学习进度记录等功能</li>
+                        <li>低功耗设计，支持电池供电长时间运行</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 竞赛获奖 -->
+    <section id="awards" class="section section-gradient">
+        <div class="container">
+            <h2 class="section-title">竞赛获奖</h2>
+            <div class="awards-grid">
+                <div class="award-card">
+                    <img src="images/睿抗传统文化数字表达国三.jpg" alt="睿抗传统文化数字表达国三">
+                    <h4>睿抗(RAICOM)传统文化数字表达</h4>
+                    <span class="award-level level-national">全国三等奖</span>
+                </div>
+                <div class="award-card">
+                    <img src="images/睿抗传统文化数字表达省二.jpg" alt="睿抗传统文化数字表达省二">
+                    <h4>睿抗(RAICOM)传统文化数字表达</h4>
+                    <span class="award-level level-province">广东省二等奖</span>
+                </div>
+                <div class="award-card">
+                    <img src="images/睿抗编程省三.jpg" alt="睿抗编程省三">
+                    <h4>睿抗(RAICOM)编程技能赛</h4>
+                    <span class="award-level level-province">广东省三等奖</span>
+                </div>
+                <div class="award-card">
+                    <img src="images/蓝桥杯国优.jpg" alt="蓝桥杯国优">
+                    <h4>蓝桥杯全国软件和信息技术专业人才大赛</h4>
+                    <span class="award-level level-national">全国优秀奖</span>
+                </div>
+                <div class="award-card">
+                    <img src="images/蓝桥杯省一.jpg" alt="蓝桥杯省一">
+                    <h4>蓝桥杯全国软件和信息技术专业人才大赛</h4>
+                    <span class="award-level level-province">广东省一等奖</span>
+                </div>
+                <div class="award-card">
+                    <img src="images/蓝桥杯国赛.JPG" alt="蓝桥杯全国总决赛">
+                    <h4>蓝桥杯全国总决赛</h4>
+                    <span class="award-level level-national">国家级</span>
+                </div>
+                <div class="award-card">
+                    <img src="images/嘉立创电赛.jpg" alt="嘉立创电子设计大赛">
+                    <h4>嘉立创电子设计大赛</h4>
+                    <span class="award-level level-national">国家级</span>
+                </div>
+                <div class="award-card">
+                    <img src="images/2025电子设计大赛.JPG" alt="2025电子设计大赛">
+                    <h4>2025电子设计大赛</h4>
+                    <span class="award-level level-national">国家级</span>
+                </div>
+                <div class="award-card">
+                    <img src="images/文化创意省三.png" alt="文化创意省三">
+                    <h4>文化创意设计大赛</h4>
+                    <span class="award-level level-province">广东省三等奖</span>
+                </div>
+                <div class="award-card">
+                    <img src="images/微电影优秀奖.jpg" alt="微电影优秀奖">
+                    <h4>微电影大赛</h4>
+                    <span class="award-level level-excellence">优秀奖</span>
+                </div>
+                <div class="award-card">
+                    <img src="images/心理比赛“光影宿舍”优秀奖.jpg" alt="心理比赛优秀奖">
+                    <h4>心理比赛"光影宿舍"</h4>
+                    <span class="award-level level-excellence">优秀奖</span>
+                </div>
+            </div>
+            <!-- 比赛合照区域 -->
+            <div class="awards-photos">
+                <h3>比赛风采</h3>
+                <div class="photos-grid">
+                    <img src="images/DSC_1882.JPG" alt="比赛合照">
+                    <img src="images/Image_15197212148721.jpg" alt="比赛合照">
+                    <img src="images/mmexport276dea50636ffad4a4193b5cc40d5918_1755852072519.png" alt="比赛合照">
+                    <img src="images/CSDN.jpg" alt="CSDN">
+                    <img src="images/个人抖音号.jpg" alt="个人抖音号">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 证书资质 -->
+    <section id="certificates" class="section">
+        <div class="container">
+            <h2 class="section-title">证书资质</h2>
+            <div class="certs-grid">
+                <div class="cert-card cert-text-only">
+                    <h4>低压高级电工证（三级）</h4>
+                    <span>职业技能等级证书</span>
+                </div>
+                <div class="cert-card" data-src="images/英语四级.pdf">
+                    <h4>CET-4 大学英语四级</h4>
+                    <span>语言能力</span>
+                </div>
+                <div class="cert-card" data-src="images/普通话二乙.jpg">
+                    <h4>普通话二级乙等</h4>
+                    <span>语言能力</span>
+                </div>
+                <div class="cert-card" data-src="images/机动车驾驶证.jpg">
+                    <h4>机动车驾驶证</h4>
+                    <span>驾驶资质</span>
+                </div>
+                <div class="cert-card" data-src="images/先进个人.jpg">
+                    <h4>先进个人</h4>
+                    <span>校级荣誉</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. 校园经历 -->
+    <section id="campus" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">校园经历</h2>
+            <div class="campus-grid">
+                <div class="campus-card">
+                    <img src="images/跑步协会外联部部长.jpg" alt="跑步协会外联部部长">
+                    <h4>跑步协会外联部部长</h4>
+                    <p>负责协会对外联络与活动组织</p>
+                </div>
+                <div class="campus-card">
+                    <img src="images/半程马拉松.jpg" alt="半程马拉松">
+                    <h4>半程马拉松完赛</h4>
+                    <p>挑战自我，坚持完赛</p>
+                </div>
+                <div class="campus-card">
+                    <img src="images/2022-2023年二等奖学金.jpg" alt="2022-2023年二等奖学金">
+                    <h4>2022-2023 学年二等奖学金</h4>
+                </div>
+                <div class="campus-card">
+                    <img src="images/2024-2025年三等奖学金.jpg" alt="2024-2025年三等奖学金">
+                    <h4>2024-2025 学年三等奖学金</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. 页脚 -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>📧 19807808712@163.com | 📱 19807808712</p>
+                <p>📍 南宁 · 自动化/嵌入式开发</p>
+                <a href="简历.pdf" class="btn-resume" download>📄 下载简历 PDF</a>
+                <p class="footer-copy">© 2026 廖泰扬</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-img" src="" alt="证书预览">
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
