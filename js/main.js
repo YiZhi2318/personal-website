@@ -83,7 +83,7 @@
 
         const PHOTOS = [
             'images/opt/hero/25年电子设计大赛合照.webp',
-            'images/嘉立创参观合照.png',
+            'images/opt/hero/嘉立创参观合照.webp',
             'images/opt/hero/敬老院大合照.webp',
             'images/opt/hero/校园马拉松合照.webp',
             'images/opt/hero/桂林电赛合照.webp',
