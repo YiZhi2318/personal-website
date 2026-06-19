@@ -3,413 +3,702 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>廖泰扬 - 个人简历 | 自动化/嵌入式开发</title>
-    <meta name="description" content="廖泰扬，桂林理工大学自动化专业27届应届毕业生，嵌入式开发方向，南宁求职">
+    <title>廖泰扬 | 自动化 / 嵌入式开发 — 个人简历</title>
+    <meta name="description" content="廖泰扬，桂林理工大学自动化专业 2027 届应届毕业生，嵌入式软件开发方向，南宁求职。">
+    <meta name="theme-color" content="#1a365d">
+
+    <!-- 字体:异步加载,不阻塞首屏 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>
+
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-    <!-- 1. 导航栏 -->
-    <nav id="navbar">
+
+    <!-- ========== 1. NAVBAR ========== -->
+    <nav id="navbar" aria-label="主导航">
         <div class="nav-container">
-            <a href="#hero-carousel" class="nav-logo">廖泰扬</a>
-            <div class="nav-links">
-                <a href="#about">关于我</a>
-                <a href="#skills">技能</a>
-                <a href="#internship">实习</a>
-                <a href="#projects">项目</a>
-                <a href="#awards">获奖</a>
-                <a href="#certificates">证书</a>
-                <a href="#campus">校园</a>
-            </div>
-            <a href="简历.pdf" class="btn-resume" download>📄 简历下载</a>
+            <a href="#hero" class="nav-logo">廖泰扬</a>
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-link">概况</a></li>
+                <li><a href="#skills" class="nav-link">技能</a></li>
+                <li><a href="#experience" class="nav-link">经历</a></li>
+                <li><a href="#awards" class="nav-link">获奖</a></li>
+                <li><a href="#more" class="nav-link">实践</a></li>
+            </ul>
+            <a href="简历.pdf" class="btn-resume" download>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>简历</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </nav>
 
-    <!-- 2. 轮播头部 -->
-    <section id="hero-carousel">
-        <div class="carousel">
-            <div class="carousel-track">
-                <div class="carousel-slide">
-                    <img src="images/25年电子设计大赛合照.JPG" alt="25年电子设计大赛合照">
-                </div>
-                <div class="carousel-slide">
-                    <img src="images/嘉立创参观合照.png" alt="嘉立创参观合照">
-                </div>
-                <div class="carousel-slide">
-                    <img src="images/敬老院大合照.JPG" alt="敬老院志愿服务合照">
-                </div>
-                <div class="carousel-slide">
-                    <img src="images/校园马拉松合照.jpg" alt="校园马拉松合照">
-                </div>
-                <div class="carousel-slide">
-                    <img src="images/桂林电赛合照.jpg" alt="桂林电赛合照">
-                </div>
-                <div class="carousel-slide">
-                    <img src="images/电信公司公益下乡活动合照.jpg" alt="电信公司公益下乡活动合照">
-                </div>
-                <div class="carousel-slide">
-                    <img src="images/篮球赛合照图.jpg" alt="篮球赛合照">
-                </div>
-                <div class="carousel-slide">
-                    <img src="images/蓝桥杯国赛合照.JPG" alt="蓝桥杯国赛合照">
-                </div>
-            </div>
-            <div class="carousel-dots"></div>
-            <button class="carousel-arrow carousel-prev">&#10094;</button>
-            <button class="carousel-arrow carousel-next">&#10095;</button>
+    <!-- ========== 2. HERO (大图淡入淡出) ========== -->
+    <header id="hero" class="hero">
+        <div class="hero-stage" id="heroStage" aria-hidden="true">
+            <!-- 照片元素由 JS 注入,带 fade + Ken Burns -->
         </div>
-        <div class="hero-info">
-            <h1>廖泰扬</h1>
-            <p class="hero-subtitle">自动化/嵌入式开发 · 南宁</p>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="hero-eyebrow">2027 届 · 应届毕业生</div>
+            <h1 class="hero-name">廖泰扬</h1>
+            <p class="hero-subtitle">自动化 <span class="hero-divider">/</span> 嵌入式开发 <span class="hero-divider">·</span> 南宁</p>
+
             <div class="hero-tags">
-                <span>27届应届毕业生</span>
-                <span>低压高级电工（三级）</span>
+                <span class="hero-tag">低压高级电工(三级)</span>
+                <span class="hero-tag">桂林理工大学</span>
+                <span class="hero-tag">自动化专业</span>
             </div>
+
             <div class="hero-contact">
-                <span>📧 19807808712@163.com</span>
-                <span>📱 19807808712</span>
+                <a href="mailto:19807808712@163.com" class="hero-contact-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    19807808712@163.com
+                </a>
+                <a href="tel:19807808712" class="hero-contact-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    19807808712
+                </a>
+            </div>
+
+            <div class="hero-cta">
+                <a href="#about" class="btn-primary">
+                    进入主页
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="简历.pdf" class="btn-ghost" download>下载 PDF 简历</a>
             </div>
         </div>
-    </section>
 
-    <!-- 3. 关于我 -->
-    <section id="about" class="section">
+        <!-- 缩略图导航条 -->
+        <div class="hero-thumbnails" id="heroThumbnails" aria-hidden="true"></div>
+
+        <div class="hero-progress" id="heroProgress" aria-hidden="true">
+            <div class="hero-progress-bar" id="heroProgressBar"></div>
+        </div>
+
+        <div class="hero-scroll-hint" aria-hidden="true">
+            <span>SCROLL</span>
+            <div class="hero-scroll-line"></div>
+        </div>
+    </header>
+
+    <!-- ========== 3. 个人概况 ========== -->
+    <section id="about" class="section section-light">
         <div class="container">
-            <h2 class="section-title">关于我</h2>
+            <div class="section-header">
+                <span class="section-eyebrow">01 / PROFILE</span>
+                <h2 class="section-title">个人概况</h2>
+                <p class="section-sub">自动化专业 · 嵌入式方向 · 期待南宁岗位</p>
+            </div>
+
             <div class="about-grid">
-                <div class="about-card">
-                    <h3>基本信息</h3>
-                    <ul>
-                        <li><strong>姓名：</strong>廖泰扬</li>
-                        <li><strong>年龄：</strong>21岁</li>
-                        <li><strong>学校：</strong>桂林理工大学</li>
-                        <li><strong>专业：</strong>自动化</li>
-                        <li><strong>毕业时间：</strong>2027年</li>
-                        <li><strong>求职地点：</strong>南宁</li>
-                        <li><strong>求职方向：</strong>嵌入式软件开发 / 自动化工程师</li>
+                <article class="about-card profile-card">
+                    <div class="profile-avatar" aria-hidden="true">
+                        <img src="images/证件照.jpg" alt="廖泰扬证件照">
+                    </div>
+                    <h3 class="profile-name">廖泰扬</h3>
+                    <p class="profile-meta">21 岁 · 男 · 应届毕业生</p>
+                    <ul class="profile-list">
+                        <li><span class="profile-label">学校</span><span>桂林理工大学</span></li>
+                        <li><span class="profile-label">专业</span><span>自动化</span></li>
+                        <li><span class="profile-label">毕业</span><span>2027 年 6 月</span></li>
+                        <li><span class="profile-label">求职</span><span>南宁</span></li>
+                        <li><span class="profile-label">方向</span><span>嵌入式软件开发 / 自动化工程师</span></li>
                     </ul>
-                </div>
-                <div class="about-card">
-                    <h3>联系方式</h3>
-                    <ul>
-                        <li>📧 19807808712@163.com</li>
-                        <li>📱 19807808712</li>
+                </article>
+
+                <article class="about-card">
+                    <h3 class="about-card-title"><span class="title-num">A</span>联系方式</h3>
+                    <ul class="about-list">
+                        <li>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <a href="mailto:19807808712@163.com">19807808712@163.com</a>
+                        </li>
+                        <li>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <a href="tel:19807808712">19807808712</a>
+                        </li>
+                        <li>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>广西 · 南宁(求职意向)</span>
+                        </li>
                     </ul>
-                </div>
-                <div class="about-card">
-                    <h3>个人链接</h3>
-                    <ul>
-                        <li>🔗 CSDN：易知嵌入式小菜鸡</li>
-                        <li>🔗 GitHub</li>
-                        <li>🔗 Gitee</li>
-                        <li>🎵 抖音：只会AUTO键</li>
+                </article>
+
+                <article class="about-card">
+                    <h3 class="about-card-title"><span class="title-num">B</span>CSDN</h3>
+                    <ul class="about-list">
+                        <li>
+                            <img class="about-social-img" data-lightbox-src="images/CSDN个人账号.png" src="images/CSDN个人账号.png" alt="" loading="lazy">
+                            <a href="https://blog.csdn.net/" target="_blank" rel="noopener">易知嵌入式小菜鸡</a>
+                            <img class="about-qr" data-lightbox-src="images/CSDN二维码.jpg" src="images/CSDN二维码.jpg" alt="CSDN二维码" loading="lazy">
+                        </li>
                     </ul>
-                </div>
+                    <h3 class="about-card-title" style="margin-top:20px"><span class="title-num">C</span>抖音</h3>
+                    <ul class="about-list">
+                        <li>
+                            <img class="about-social-img" data-lightbox-src="images/opt/个人抖音号.webp" src="images/opt/个人抖音号.webp" alt="" loading="lazy">
+                            <a href="https://www.douyin.com/" target="_blank" rel="noopener">只会 AUTO 键</a>
+                            <img class="about-qr" data-lightbox-src="images/抖音二维码.jpg" src="images/抖音二维码.jpg" alt="抖音二维码" loading="lazy">
+                        </li>
+                    </ul>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- 4. 专业技能 -->
+    <!-- ========== 4. 专业技能 ========== -->
     <section id="skills" class="section section-alt">
         <div class="container">
-            <h2 class="section-title">专业技能</h2>
+            <div class="section-header">
+                <span class="section-eyebrow">02 / SKILLS</span>
+                <h2 class="section-title">专业技能</h2>
+                <p class="section-sub">嵌入式 / 编程 / PCB / RTOS / 通信 / AI 辅助</p>
+            </div>
+
             <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>🔌 嵌入式MCU平台</h3>
-                    <p>STM32（HAL库标准库）、STM8、GD32、AT32、C51、ESP32</p>
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                    </div>
+                    <h3>嵌入式 MCU 平台</h3>
+                    <p>STM32(HAL / 标准库)、STM8、GD32、AT32、C51、ESP32,熟悉多平台开发与移植。</p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <h3>编程语言</h3>
+                    <p>C / C++(主力)、Python,熟悉嵌入式裸机开发与 RTOS 移植,代码风格规范。</p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    </div>
+                    <h3>PCB 设计</h3>
+                    <p>立创 EDA、Altium Designer(AD),独立完成 DCDC 降压电路、0402 / BGA 芯片布局布线。</p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </div>
+                    <h3>实时操作系统</h3>
+                    <p>FreeRTOS:任务调度、队列同步、信号量互斥、消息队列,熟悉嵌入式多任务开发。</p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <h3>通信协议</h3>
+                    <p>GPIO、USART、I2C、SPI、CAN、Modbus,熟悉常用外设总线与工业通信协议。</p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                    </div>
+                    <h3>AI 辅助开发</h3>
+                    <p>熟练使用 AI 工具(VS Code AI 插件等)辅助嵌入式代码生成、调试与性能优化。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 5. 实习 & 项目 ========== -->
+    <section id="experience" class="section section-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">03 / EXPERIENCE</span>
+                <h2 class="section-title">实习 & 项目</h2>
+                <p class="section-sub">从车间到实验室,完整工程链路</p>
+            </div>
+
+            <div class="experience-layout">
+                <!-- 左:实习 timeline -->
+                <div class="experience-col">
+                    <h3 class="experience-col-title">实习经历</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <time class="timeline-date">2026.03 — 2026.05</time>
+                            <div class="timeline-body">
+                                <h4>嵌入式软件开发实习生</h4>
+                                <p class="timeline-org">杭州科沃电子有限公司</p>
+                                <ul>
+                                    <li>负责十轴电子罗盘(加速度计 + 陀螺仪 + 磁力计融合)的底层驱动开发,基于 I2C / SPI 完成传感器数据采集与校准。</li>
+                                    <li>开发上位机数据可视化软件(Python / Qt),实现实时波形显示、3D 姿态模拟与数据回放。</li>
+                                    <li>参与 Mahony / Madgwick AHRS 融合算法调优,提升动态环境下的姿态解算精度。</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <time class="timeline-date">2025.08 — 2025.09</time>
+                            <div class="timeline-body">
+                                <h4>数控车床实习</h4>
+                                <p class="timeline-org">深圳华联盛模具制造有限公司</p>
+                                <ul>
+                                    <li>参与车床加工全流程,熟练操作 CA6140 普通车床、CK6150 数控车床,独立完成轴类、盘类零件车削。</li>
+                                    <li>把控 ±0.02mm 尺寸公差,运用 G / M 代码编写简单加工程序,确保加工精度符合图纸要求。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="skill-card">
-                    <h3>💻 编程语言</h3>
-                    <p>C/C++（主力）、Python，熟悉嵌入式裸机开发与RTOS移植</p>
-                </div>
-                <div class="skill-card">
-                    <h3>📟 PCB设计</h3>
-                    <p>立创EDA、Altium Designer（AD），独立完成DCDC降压电路、0402/BGA芯片布局布线</p>
-                </div>
-                <div class="skill-card">
-                    <h3>⚙️ 实时操作系统</h3>
-                    <p>FreeRTOS：任务调度、队列同步、信号量互斥、消息队列，熟悉嵌入式多任务开发</p>
-                </div>
-                <div class="skill-card">
-                    <h3>🔗 通信协议</h3>
-                    <p>GPIO、USART、I2C、SPI、CAN、Modbus，熟悉常用外设总线与工业通信协议</p>
-                </div>
-                <div class="skill-card">
-                    <h3>🤖 AI辅助开发</h3>
-                    <p>熟练使用 AI 工具（VS Code AI 插件等）辅助嵌入式代码生成、调试与性能优化</p>
+
+                <!-- 右:项目 -->
+                <div class="experience-col">
+                    <h3 class="experience-col-title">项目作品</h3>
+                    <div class="projects-grid">
+                        <article class="project-card">
+                            <div class="project-body no-img">
+                                <h4>高精度压力采集与云端监测系统</h4>
+                                <p class="project-tech">GD32F103 · HX711 · 4G(SIM800L) · MQTT · 微信小程序</p>
+                                <ul>
+                                    <li>GD32F103 主控驱动 HX711 高精度 ADC,0.1g 分辨率压力采集</li>
+                                    <li>SIM800L 4G 上传云平台,支持远程实时监测与历史数据查询</li>
+                                    <li>微信小程序扫码绑定设备,实现移动端可视化与超标报警</li>
+                                    <li>设计 DCDC 稳压供电电路,完成原理图与 PCB 布局布线</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-body no-img">
+                                <h4>嵌入式智能小车系统</h4>
+                                <p class="project-tech">STM32 · 电机驱动 · 传感器融合 · PID 控制</p>
+                                <ul>
+                                    <li>搭建嵌入式智能小车硬件平台,集成多路传感器与电机驱动</li>
+                                    <li>编写底层驱动与 PID 控制算法,实现自主循迹与避障</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-body no-img">
+                                <h4>自制循迹传感器模块</h4>
+                                <p class="project-tech">PCB 设计 · 光电传感器 · 信号调理</p>
+                                <ul>
+                                    <li>独立设计并制作循迹传感器模块,含光电检测与信号调理电路</li>
+                                    <li>完成原理图、PCB 布局布线、焊接调试全流程</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-body no-img">
+                                <h4>英文单词学习显示系统</h4>
+                                <p class="project-tech">MCU · LCD 显示 · 存储管理</p>
+                                <ul>
+                                    <li>基于嵌入式 MCU 开发,支持 5 英寸英文单词显示与学习</li>
+                                    <li>实现单词库存储、轮播显示、学习进度记录等功能</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. 实习经历 -->
-    <section id="internship" class="section">
+    <!-- ========== 6. 竞赛获奖(timeline 倒序) ========== -->
+    <section id="awards" class="section section-alt">
         <div class="container">
-            <h2 class="section-title">实习经历</h2>
-            <div class="timeline">
-                <div class="timeline-item">
+            <div class="section-header">
+                <span class="section-eyebrow">04 / AWARDS</span>
+                <h2 class="section-title">竞赛获奖</h2>
+                <p class="section-sub">2025 — 2023 · 国家级 / 省级 / 校级</p>
+            </div>
+
+            <div class="timeline timeline-awards">
+                <div class="timeline-item" data-year="2025">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>数控车床实习</h3>
-                        <p class="timeline-org">深圳华联盛模具制造有限公司 <span class="timeline-date">2025.8 ~ 2025.9</span></p>
-                        <ul>
-                            <li>参与车床加工全流程，熟练操作 CA6140 普通车床、CK6150 数控车床，独立完成轴类、盘类零件车削</li>
-                            <li>把控 ±0.02mm 尺寸公差，运用 G/M 代码编写简单加工程序，确保加工精度符合图纸要求</li>
-                        </ul>
+                    <time class="timeline-date">2025 · 09</time>
+                    <div class="timeline-body" data-lightbox-src="images/opt/蓝桥杯国优.webp">
+                        <div class="timeline-body-text">
+                            <h4>蓝桥杯 — 全国总决赛</h4>
+                            <div class="award-tags">
+                            <span class="award-tag tag-national">国家级</span>
+                            <span class="award-tag tag-cyan">嵌入式赛道</span>
+                        </div>
+                            <p>蓝桥杯全国总决赛,获国家级奖项。</p>
+                        </div>
+                        <img class="award-thumb" src="images/opt/蓝桥杯国优.webp" alt="蓝桥杯 — 全国总决赛" loading="lazy">
                     </div>
                 </div>
-                <div class="timeline-item">
+
+                <div class="timeline-item" data-year="2025">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>嵌入式软件开发实习生</h3>
-                        <p class="timeline-org">杭州科沃电子有限公司</p>
-                        <ul>
-                            <li>负责十轴电子罗盘（加速度计+陀螺仪+磁力计融合）的底层驱动开发，基于I2C/SPI通信协议完成传感器数据采集与校准</li>
-                            <li>开发上位机数据可视化软件（Python/Qt），实现传感器姿态数据的实时波形显示、3D姿态模拟与数据记录回放</li>
-                            <li>参与传感器融合算法（Mahony/Madgwick AHRS）的调优与测试，提升动态环境下的姿态解算精度</li>
-                        </ul>
+                    <time class="timeline-date">2025 · 08</time>
+                    <div class="timeline-body" data-lightbox-src="images/opt/睿抗传统文化数字表达国三.webp">
+                        <div class="timeline-body-text">
+                            <h4>睿抗(RAICOM)传统文化数字表达</h4>
+                            <div class="award-tags">
+                            <span class="award-tag tag-national">全国三等奖</span>
+                        </div>
+                            <p>睿抗机器人竞赛 — 传统文化数字表达方向全国三等奖。</p>
+                        </div>
+                        <img class="award-thumb" src="images/opt/睿抗传统文化数字表达国三.webp" alt="睿抗(RAICOM)传统文化数字表达" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="2025">
+                    <div class="timeline-dot"></div>
+                    <time class="timeline-date">2025 · 07</time>
+                    <div class="timeline-body" data-lightbox-src="images/opt/电赛省赛.webp">
+                        <div class="timeline-body-text">
+                            <h4>2025 全国大学生电子设计大赛</h4>
+                            <div class="award-tags">
+                            <span class="award-tag tag-province">省级</span>
+                            <span class="award-tag tag-cyan">嵌入式 / 信号</span>
+                        </div>
+                            <p>参加 2025 年全国大学生电子设计大赛,获省级奖项。</p>
+                        </div>
+                        <img class="award-thumb" src="images/opt/电赛省赛.webp" alt="2025 全国大学生电子设计大赛" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="2025">
+                    <div class="timeline-dot"></div>
+                    <time class="timeline-date">2025 · 06</time>
+                    <div class="timeline-body" data-lightbox-src="images/opt/睿抗传统文化数字表达省二.webp">
+                        <div class="timeline-body-text">
+                            <h4>睿抗(RAICOM)传统文化数字表达</h4>
+                            <div class="award-tags">
+                            <span class="award-tag tag-province">省级二等奖</span>
+                        </div>
+                            <p>睿抗机器人竞赛省赛,传统文化数字表达方向二等奖。</p>
+                        </div>
+                        <img class="award-thumb" src="images/opt/睿抗传统文化数字表达省二.webp" alt="睿抗(RAICOM)传统文化数字表达" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="2025">
+                    <div class="timeline-dot"></div>
+                    <time class="timeline-date">2025 · 05</time>
+                    <div class="timeline-body" data-lightbox-src="images/文化创意省三.png">
+                        <div class="timeline-body-text">
+                            <h4>文化创意设计大赛</h4>
+                            <div class="award-tags">
+                            <span class="award-tag tag-province">省级三等奖</span>
+                        </div>
+                            <p>文化创意设计方向省赛三等奖。</p>
+                        </div>
+                        <img class="award-thumb" src="images/文化创意省三.png" alt="文化创意设计大赛" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="2025">
+                    <div class="timeline-dot"></div>
+                    <time class="timeline-date">2025 · 04</time>
+                    <div class="timeline-body" data-lightbox-src="images/opt/睿抗编程省三.webp">
+                        <div class="timeline-body-text">
+                            <h4>睿抗(RAICOM)编程技能赛</h4>
+                            <div class="award-tags">
+                            <span class="award-tag tag-province">省级三等奖</span>
+                        </div>
+                            <p>睿抗机器人竞赛 — 编程技能赛省三等奖。</p>
+                        </div>
+                        <img class="award-thumb" src="images/opt/睿抗编程省三.webp" alt="睿抗(RAICOM)编程技能赛" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="2025">
+                    <div class="timeline-dot"></div>
+                    <time class="timeline-date">2025 · 04</time>
+                    <div class="timeline-body" data-lightbox-src="images/opt/蓝桥杯省一.webp">
+                        <div class="timeline-body-text">
+                            <h4>蓝桥杯 — 嵌入式赛道</h4>
+                            <div class="award-tags">
+                            <span class="award-tag tag-province">省级一等奖</span>
+                        </div>
+                            <p>蓝桥杯省赛嵌入式赛道一等奖,晋级国赛。</p>
+                        </div>
+                        <img class="award-thumb" src="images/opt/蓝桥杯省一.webp" alt="蓝桥杯 — 嵌入式赛道" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="2024">
+                    <div class="timeline-dot"></div>
+                    <time class="timeline-date">2024 · 11</time>
+                    <div class="timeline-body" data-lightbox-src="images/opt/2025电子设计大赛个人.webp">
+                        <div class="timeline-body-text">
+                            <h4>2024 电子设计竞赛省赛</h4>
+                            <div class="award-tags">
+                            <span class="award-tag tag-province">省级</span>
+                        </div>
+                            <p>2024 年电子设计竞赛省赛,完成嵌入式作品并获奖。</p>
+                        </div>
+                        <img class="award-thumb" src="images/opt/2025电子设计大赛个人.webp" alt="2024 电子设计竞赛省赛" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="2024">
+                    <div class="timeline-dot"></div>
+                    <time class="timeline-date">2024 · 10</time>
+                    <div class="timeline-body" data-lightbox-src="images/opt/微电影优秀奖.webp">
+                        <div class="timeline-body-text">
+                            <h4>微电影大赛</h4>
+                            <div class="award-tags">
+                            <span class="award-tag tag-school">优秀奖</span>
+                        </div>
+                            <p>校园微电影大赛优秀奖。</p>
+                        </div>
+                        <img class="award-thumb" src="images/opt/微电影优秀奖.webp" alt="微电影大赛" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="2024">
+                    <div class="timeline-dot"></div>
+                    <time class="timeline-date">2024 · 05</time>
+                    <div class="timeline-body" data-lightbox-src="images/opt/心理比赛“光影宿舍”优秀奖.webp">
+                        <div class="timeline-body-text">
+                            <h4>心理比赛 —「光影宿舍」</h4>
+                            <div class="award-tags">
+                            <span class="award-tag tag-school">优秀奖</span>
+                        </div>
+                            <p>校园心理剧 / 短视频比赛优秀奖。</p>
+                        </div>
+                        <img class="award-thumb" src="images/opt/心理比赛“光影宿舍”优秀奖.webp" alt="心理比赛 —「光影宿舍」" loading="lazy">
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 6. 项目经历 -->
-    <section id="projects" class="section section-alt">
+    <!-- ========== 7. 证书 & 校园 ========== -->
+    <section id="more" class="section section-light">
         <div class="container">
-            <h2 class="section-title">项目经历</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="images/电赛小车图.jpg" alt="电赛小车">
+            <div class="section-header">
+                <span class="section-eyebrow">05 / CAMPUS & CERTS</span>
+                <h2 class="section-title">证书 & 校园</h2>
+                <p class="section-sub">专业认证 · 校园实践 · 综合素质</p>
+            </div>
+
+            <div class="more-layout">
+                <!-- 证书 -->
+                <div class="more-col">
+                    <h3 class="more-col-title">证书资质</h3>
+                    <div class="certs-grid">
+                        <article class="cert-card" data-lightbox-src="images/opt/先进个人.webp">
+                            <div class="cert-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+                            <h4>先进个人</h4>
+                            <span>校级荣誉</span>
+                        </article>
+
+                        <article class="cert-card cert-text">
+                            <div class="cert-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                            <h4>低压高级电工证(三级)</h4>
+                            <span>职业技能</span>
+                        </article>
+
+                        <article class="cert-card cert-text">
+                            <div class="cert-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                            <h4>CET-4 大学英语四级</h4>
+                            <span>语言能力</span>
+                        </article>
+
+                        <article class="cert-card cert-text">
+                            <div class="cert-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
+                            <h4>普通话二级乙等</h4>
+                            <span>语言能力</span>
+                        </article>
+
+                        <article class="cert-card cert-text">
+                            <div class="cert-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+                            <h4>机动车驾驶证</h4>
+                            <span>驾驶资质</span>
+                        </article>
                     </div>
-                    <h3>高精度压力采集与云端监测系统</h3>
-                    <p class="project-tech">GD32F103 · HX711 · 4G(SIM800L) · MQTT · 微信小程序</p>
-                    <ul>
-                        <li>基于GD32F103主控，驱动HX711高精度ADC实现0.1g分辨率压力采集</li>
-                        <li>通过SIM800L 4G模块上传数据至云平台，支持远程实时监测与历史数据查询</li>
-                        <li>开发微信小程序扫码绑定设备，实现移动端数据可视化与超标报警</li>
-                        <li>设计DCDC稳压供电电路，完成原理图设计与PCB布局布线</li>
-                    </ul>
                 </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="images/嵌入式小车.jpg" alt="嵌入式小车">
+
+                <!-- 校园 -->
+                <div class="more-col">
+                    <h3 class="more-col-title">校园实践</h3>
+                    <div class="campus-grid">
+                        <article class="campus-card" data-lightbox-src="images/opt/跑步协会外联部部长.webp">
+                            <img src="images/opt/跑步协会外联部部长.webp" alt="跑步协会外联部部长" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>跑步协会外联部部长</h4>
+                                <p>负责协会对外联络与活动组织。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/工训赛个人.webp">
+                            <img src="images/opt/工训赛个人.webp" alt="工训赛" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>工程训练大赛</h4>
+                                <p>参与工程训练综合能力竞赛。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/桂林电赛个人.webp">
+                            <img src="images/opt/桂林电赛个人.webp" alt="桂林电赛" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>桂林电子设计大赛</h4>
+                                <p>团队参赛完成嵌入式作品。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/互联网+比赛个人PPT.webp">
+                            <img src="images/opt/互联网+比赛个人PPT.webp" alt="互联网+" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>互联网+ 创新创业大赛</h4>
+                                <p>参与项目路演与 PPT 展示。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/嘉立创参观个人.webp">
+                            <img src="images/opt/嘉立创参观个人.webp" alt="嘉立创参观" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>嘉立创企业参观</h4>
+                                <p>参观 PCB / 电子制造产线。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/浙江大学参观个人.webp">
+                            <img src="images/opt/浙江大学参观个人.webp" alt="浙江大学参观" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>浙江大学交流参观</h4>
+                                <p>高校实验室参观与学术交流。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/红色革命馆参观.webp">
+                            <img src="images/opt/红色革命馆参观.webp" alt="红色革命馆参观" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>红色革命纪念馆</h4>
+                                <p>爱国主义教育实践活动。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/医院志愿者个人.webp">
+                            <img src="images/opt/医院志愿者个人.webp" alt="医院志愿者" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>医院志愿服务</h4>
+                                <p>参与医院志愿服务工作。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/2024-2025年三等奖学金.webp">
+                            <img src="images/opt/2024-2025年三等奖学金.webp" alt="2024-2025 三等奖学金" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>2024-2025 学年三等奖学金</h4>
+                                <p>学业奖学金。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/CSDN个人账号.png">
+                            <img src="images/CSDN个人账号.png" alt="CSDN 技术博客" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>CSDN 技术博客</h4>
+                                <p>分享嵌入式开发技术文章。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/个人抖音号.webp">
+                            <img src="images/opt/个人抖音号.webp" alt="个人抖音号" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>个人抖音号</h4>
+                                <p>技术内容创作与分享。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/实验室自己物品图.webp">
+                            <img src="images/opt/实验室自己物品图.webp" alt="实验室工位" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>实验室工作台</h4>
+                                <p>嵌入式开发调试环境。</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/电赛小车图.webp">
+                            <img src="images/opt/电赛小车图.webp" alt="24年电子设计大赛省赛作品" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>24年电子设计大赛省赛作品</h4>
+                                <p>自动循迹小车</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/嵌入式小车.webp">
+                            <img src="images/opt/嵌入式小车.webp" alt="嵌入式智能小车" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>嵌入式智能小车系统</h4>
+                                <p>STM32 · PID 控制 · 循迹避障</p>
+                            </div>
+                        </article>
+
+                        <article class="campus-card" data-lightbox-src="images/opt/循迹模块自制.webp">
+                            <img src="images/opt/循迹模块自制.webp" alt="自制循迹模块" loading="lazy" decoding="async">
+                            <div class="campus-body">
+                                <h4>自制循迹传感器模块</h4>
+                                <p>PCB 设计 · 焊接调试</p>
+                            </div>
+                        </article>
                     </div>
-                    <h3>嵌入式智能小车系统</h3>
-                    <p class="project-tech">STM32 · 电机驱动 · 传感器融合 · PID控制</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">廖泰扬</h3>
+                    <p>自动化 / 嵌入式开发 · 应届 · 南宁</p>
+                </div>
+                <div class="footer-col">
+                    <h4>联系方式</h4>
                     <ul>
-                        <li>设计并搭建嵌入式智能小车硬件平台，集成多路传感器与电机驱动模块</li>
-                        <li>编写底层驱动与PID控制算法，实现小车自主循迹与避障功能</li>
+                        <li><a href="mailto:19807808712@163.com">19807808712@163.com</a></li>
+                        <li><a href="tel:19807808712">19807808712</a></li>
                     </ul>
                 </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="images/循迹模块自制.jpg" alt="循迹模块">
-                    </div>
-                    <h3>自制循迹传感器模块</h3>
-                    <p class="project-tech">PCB设计 · 光电传感器 · 信号调理</p>
+                <div class="footer-col">
+                    <h4>快速跳转</h4>
                     <ul>
-                        <li>独立设计并制作循迹传感器模块，包含光电检测与信号调理电路</li>
-                        <li>完成原理图设计、PCB布局布线、焊接调试全流程</li>
+                        <li><a href="#about">个人概况</a></li>
+                        <li><a href="#skills">专业技能</a></li>
+                        <li><a href="#experience">经历</a></li>
+                        <li><a href="#awards">获奖</a></li>
                     </ul>
                 </div>
-                <div class="project-card">
-                    <h3>英文单词学习显示系统</h3>
-                    <p class="project-tech">MCU · LCD显示 · 存储管理</p>
-                    <ul>
-                        <li>基于嵌入式MCU开发，支持5英寸英文单词显示与学习</li>
-                        <li>实现单词库存储、轮播显示、学习进度记录等功能</li>
-                    </ul>
+                <div class="footer-col">
+                    <a href="简历.pdf" class="btn-primary btn-resume-lg" download>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        下载简历 PDF
+                    </a>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- 7. 竞赛获奖 -->
-    <section id="awards" class="section section-gradient">
-        <div class="container">
-            <h2 class="section-title">竞赛获奖</h2>
-            <div class="awards-grid">
-                <div class="award-card">
-                    <img src="images/睿抗传统文化数字表达国三.jpg" alt="睿抗传统文化数字表达国三">
-                    <h4>睿抗(RAICOM)传统文化数字表达</h4>
-                    <span class="award-level level-national">全国三等奖</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/睿抗传统文化数字表达省二.jpg" alt="睿抗传统文化数字表达省二">
-                    <h4>睿抗(RAICOM)传统文化数字表达</h4>
-                    <span class="award-level level-province">省级二等奖</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/睿抗编程省三.jpg" alt="睿抗编程省三">
-                    <h4>睿抗(RAICOM)编程技能赛</h4>
-                    <span class="award-level level-province">省级三等奖</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/蓝桥杯国优.jpg" alt="蓝桥杯国优">
-                    <h4>蓝桥杯 — 全国优秀奖</h4>
-                    <span class="award-level level-national">全国优秀奖</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/蓝桥杯省一.jpg" alt="蓝桥杯省一">
-                    <h4>蓝桥杯 — 省级一等奖</h4>
-                    <span class="award-level level-province">省级一等奖</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/蓝桥杯国赛个人.JPG" alt="蓝桥杯全国总决赛">
-                    <h4>蓝桥杯 — 全国总决赛</h4>
-                    <span class="award-level level-national">国家级</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/2025电子设计大赛个人.JPG" alt="2025电子设计大赛">
-                    <h4>2025 电子设计大赛</h4>
-                    <span class="award-level level-province">省级</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/嵌入式编写文章.jpg" alt="电子设计大赛作品">
-                    <h4>电子设计大赛 — 嵌入式技术文章</h4>
-                    <span class="award-level level-province">省级</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/文化创意省三.png" alt="文化创意省三">
-                    <h4>文化创意设计大赛</h4>
-                    <span class="award-level level-province">省级三等奖</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/电赛省赛.jpg" alt="电赛省赛">
-                    <h4>电子设计竞赛省赛</h4>
-                    <span class="award-level level-province">省级</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/微电影优秀奖.jpg" alt="微电影优秀奖">
-                    <h4>微电影大赛</h4>
-                    <span class="award-level level-excellence">优秀奖</span>
-                </div>
-                <div class="award-card">
-                    <img src="images/心理比赛“光影宿舍”优秀奖.jpg" alt="心理比赛优秀奖">
-                    <h4>心理比赛"光影宿舍"</h4>
-                    <span class="award-level level-excellence">优秀奖</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 8. 证书资质 -->
-    <section id="certificates" class="section">
-        <div class="container">
-            <h2 class="section-title">证书资质</h2>
-            <div class="certs-grid">
-                <div class="cert-card cert-text-only">
-                    <h4>低压高级电工证（三级）</h4>
-                    <span>职业技能等级证书</span>
-                </div>
-                <div class="cert-card cert-text-only">
-                    <h4>CET-4 大学英语四级</h4>
-                    <span>语言能力</span>
-                </div>
-                <div class="cert-card" data-src="images/普通话二乙.jpg">
-                    <h4>普通话二级乙等</h4>
-                    <span>语言能力</span>
-                </div>
-                <div class="cert-card cert-text-only">
-                    <h4>机动车驾驶证</h4>
-                    <span>驾驶资质</span>
-                </div>
-                <div class="cert-card" data-src="images/先进个人.jpg">
-                    <h4>先进个人</h4>
-                    <span>校级荣誉</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 9. 校园经历 -->
-    <section id="campus" class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">校园经历</h2>
-            <div class="campus-grid">
-                <div class="campus-card">
-                    <img src="images/跑步协会外联部部长.jpg" alt="跑步协会外联部部长">
-                    <h4>跑步协会外联部部长</h4>
-                    <p>负责协会对外联络与活动组织</p>
-                </div>
-                <div class="campus-card">
-                    <img src="images/工训赛个人.jpg" alt="工训赛">
-                    <h4>工程训练大赛</h4>
-                    <p>参与工程训练综合能力竞赛</p>
-                </div>
-                <div class="campus-card">
-                    <img src="images/桂林电赛个人.jpg" alt="桂林电赛">
-                    <h4>桂林电子设计大赛</h4>
-                    <p>团队参赛完成嵌入式作品</p>
-                </div>
-                <div class="campus-card">
-                    <img src="images/互联网+个人PPT.jpg" alt="互联网+">
-                    <h4>互联网+ 创新创业大赛</h4>
-                    <p>参与项目路演与PPT展示</p>
-                </div>
-                <div class="campus-card">
-                    <img src="images/嘉立创参观个人.jpg" alt="嘉立创参观">
-                    <h4>嘉立创企业参观</h4>
-                    <p>参观PCB/电子制造产线</p>
-                </div>
-                <div class="campus-card">
-                    <img src="images/浙江大学参观个人.jpg" alt="浙江大学参观">
-                    <h4>浙江大学交流参观</h4>
-                    <p>高校实验室参观与学术交流</p>
-                </div>
-                <div class="campus-card">
-                    <img src="images/红色革命馆参观.JPG" alt="红色革命馆参观">
-                    <h4>红色革命纪念馆参观</h4>
-                    <p>爱国主义教育实践活动</p>
-                </div>
-                <div class="campus-card">
-                    <img src="images/医院志愿者个人.jpg" alt="医院志愿者">
-                    <h4>医院志愿服务</h4>
-                    <p>参与医院志愿服务工作</p>
-                </div>
-                <div class="campus-card">
-                    <img src="images/2024-2025年三等奖学金.jpg" alt="2024-2025年三等奖学金">
-                    <h4>2024-2025 学年三等奖学金</h4>
-                </div>
-                <div class="campus-card">
-                    <img src="images/CSDN个人账号.png" alt="CSDN个人账号">
-                    <h4>CSDN 技术博客</h4>
-                    <p>分享嵌入式开发技术文章</p>
-                </div>
-                <div class="campus-card">
-                    <img src="images/个人抖音号.jpg" alt="个人抖音号">
-                    <h4>个人抖音号</h4>
-                    <p>技术内容创作与分享</p>
-                </div>
-                <div class="campus-card">
-                    <img src="images/实验室自己物品图.jpg" alt="实验室工位">
-                    <h4>实验室工作台</h4>
-                    <p>嵌入式开发调试环境</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 10. 页脚 -->
-    <footer id="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>📧 19807808712@163.com | 📱 19807808712</p>
-                <p>📍 南宁 · 自动化/嵌入式开发</p>
-                <a href="简历.pdf" class="btn-resume" download>📄 下载简历 PDF</a>
-                <p class="footer-copy">© 2026 廖泰扬</p>
+            <div class="footer-bottom">
+                <span>© 2026 廖泰扬 · Built with HTML / CSS / JS</span>
+                <span>桂林理工大学 · 自动化</span>
             </div>
         </div>
     </footer>
 
-    <!-- Lightbox -->
-    <div id="lightbox" class="lightbox">
-        <span class="lightbox-close">&times;</span>
-        <img class="lightbox-img" src="" alt="证书预览">
-    </div>
+    <!-- ========== LIGHTBOX ========== -->
+    <dialog id="lightbox" class="lightbox" aria-label="图片预览">
+        <button class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="预览图">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </dialog>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js" defer></script>
 </body>
 </html>
